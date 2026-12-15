@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Enquiry Form</title>
+<style>
+  body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:24px;display:flex;justify-content:center}
+  .card{background:#fff;max-width:420px;width:100%;padding:28px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+  h2{margin-top:0;color:#1f3a5f;text-align:center}
+  label{display:block;margin:16px 0 6px;font-weight:bold;color:#333}
+  input,select{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;font-size:15px;box-sizing:border-box}
+  input:focus,select:focus{outline:none;border-color:#1f3a5f}
+  button{width:100%;margin-top:24px;padding:12px;background:#1f3a5f;color:#fff;border:0;border-radius:6px;font-size:16px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  #msg{margin-top:16px;padding:10px;border-radius:6px;display:none;text-align:center}
+  .ok{background:#e6f4ea;color:#1e6b34}.err{background:#fdecea;color:#a12622}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Course Enquiry Form</h2>
+  <form id="f">
+    <label for="name">Candidate Name</label>
+    <input type="text" id="name" required maxlength="80" placeholder="Enter full name">
+
+    <label for="phone">Contact Number</label>
+    <input type="tel" id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}"
+           maxlength="10" placeholder="10-digit mobile number" title="Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9">
+
+    <label for="course">Course</label>
+    <select id="course" required>
+      <option value="">-- Select Course --</option>
+      <option>C</option>
+      <option>C++</option>
+      <option>Fundamental, MS Office &amp; Networking</option>
+      <option>Java</option>
+      <option>Python</option>
+    </select>
+
+    <button type="submit" id="btn">Submit</button>
+  </form>
+  <div id="msg"></div>
+</div>
+<script>
+  // PASTE your Google Apps Script Web App URL here (ends with /exec)
+  const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+  const phone = document.getElementById('phone');
+  phone.addEventListener('input', () => phone.value = phone.value.replace(/\D/g, '').slice(0, 10));
+
+  // Valid Indian mobile: 10 digits, starts with 6-9, not all the same digit (e.g. 9999999999)
+  function validMobile(n) {
+    return /^[6-9]\d{9}$/.test(n) && !/^(\d)\1{9}$/.test(n);
+  }
+
+  document.getElementById('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('btn'), msg = document.getElementById('msg');
+    if (!validMobile(phone.value)) {
+      msg.textContent = 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
+      msg.className = 'err'; msg.style.display = 'block';
+      phone.focus();
+      return;
+    }
+    btn.disabled = true; msg.style.display = 'none';
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'text/plain;charset=utf-8'},  // avoids CORS preflight
+        body: JSON.stringify({
+          name: document.getElementById('name').value.trim(),
+          phone: phone.value,
+          course: document.getElementById('course').value
+        })
+      });
+      const data = await res.json();
+      msg.textContent = data.message;
+      msg.className = data.ok ? 'ok' : 'err';
+      if (data.ok) e.target.reset();
+    } catch (err) {
+      msg.textContent = 'Could not submit. Please try again.';
+      msg.className = 'err';
+    }
+    msg.style.display = 'block'; btn.disabled = false;
+  });
+</script>
+</body>
+</html>
