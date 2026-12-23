@@ -11,205 +11,302 @@
     }
     body {
       margin: 0;
-      padding: 40px 16px;
-      background-color: #f1f5f9;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      /* Online Education & Live Virtual Training Background */
+      background-color: #0b1f3a;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(79, 70, 229, 0.28) 0%, transparent 48%),
+        linear-gradient(135deg, #09192f 0%, #13345e 50%, #1a4b7c 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Custom SVG Vector Pattern reflecting Online Live Classes */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Laptop with Live Video Play Icon --%3E%3Crect x='24' y='28' width='64' height='42' rx='4'/%3E%3Cpath d='M16 70 H96 L90 77 H22 Z'/%3E%3Cpolygon points='51,42 51,56 63,49'/%3E%3Ccircle cx='56' cy='33' r='1.2' fill='%23ffffff'/%3E%3C!-- Wi-Fi / Live Streaming Waves --%3E%3Cpath d='M144 46 A22 22 0 0 1 176 46'/%3E%3Cpath d='M150 53 A14 14 0 0 1 170 53'/%3E%3Cpath d='M156 60 A6 6 0 0 1 164 60'/%3E%3Ccircle cx='160' cy='66' r='2' fill='%23ffffff'/%3E%3C!-- Online Instructor / Student with Headset --%3E%3Ccircle cx='56' cy='142' r='13'/%3E%3Cpath d='M41 142 C41 131 71 131 71 142'/%3E%3Cpath d='M71 143 V150 C71 153 66 155 61 155'/%3E%3Cpath d='M34 176 C34 162 78 162 78 176'/%3E%3C!-- Online Graduation Cap + Globe/Screen --%3E%3Cpath d='M132 134 L160 121 L188 134 L160 147 Z'/%3E%3Cpath d='M142 139 V152 C142 158 178 158 178 152 V139'/%3E%3Cpath d='M188 134 V149'/%3E%3Cpath d='M140 168 H180' stroke-dasharray='4 4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      z-index: 0;
+    }
+
+    .main-container {
+      width: 100%;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      min-height: 100vh;
+      position: relative;
+      z-index: 1;
     }
+
     .form-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
       width: 100%;
-      max-width: 500px;
-      padding: 32px 36px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.09);
+      max-width: 650px;
+      padding: 20px 28px;
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(4, 15, 34, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-top: 5px solid #0284c7;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
     }
     .form-card h2 {
-      margin: 0 0 6px;
-      text-align: center;
+      margin: 0;
       color: #1e3a5f;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
     }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #bae6fd;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #0284c7;
+      border-radius: 50%;
+    }
     .subtitle {
-      text-align: center;
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 24px;
+      font-size: 12.5px;
+      color: #475569;
+      margin-bottom: 10px;
     }
-    .form-group {
-      margin-bottom: 16px;
+    .schedule-note {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-left: 3.5px solid #f59e0b;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
     }
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
+
+    /* Side-by-side Grid Layout for Caption & Control */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      column-gap: 14px;
+      row-gap: 10px;
+      align-items: center;
+    }
+    .grid-label {
+      font-size: 13.5px;
       font-weight: 600;
       color: #1e293b;
+      text-align: left;
     }
     .required {
       color: #dc2626;
     }
-    .form-group input,
-    .form-group select {
+    .grid-control {
       width: 100%;
-      padding: 10px 12px;
-      font-size: 14px;
+    }
+    .grid-control input,
+    .grid-control select {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 13.5px;
       color: #1e293b;
       background-color: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: #1e3a5f;
+    .grid-control input:focus,
+    .grid-control select:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
     .error-msg {
       display: none;
-      margin-top: 5px;
-      font-size: 12px;
+      margin-top: 3px;
+      font-size: 11.5px;
       color: #dc2626;
+      line-height: 1.3;
     }
 
-    /* Payment QR Section */
+    /* Payment QR Section (Compact Grid so it fits cleanly on one screen) */
     .payment-section {
       display: none;
-      margin-top: 20px;
-      padding: 20px;
+      margin-top: 14px;
+      padding: 14px 16px;
       background-color: #f8fafc;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
+    }
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .qr-col {
       text-align: center;
     }
-    .payment-section h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
+    .qr-wrapper {
+      display: inline-block;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .qr-wrapper img {
+      display: block;
+      width: 140px;
+      height: 140px;
+    }
+    .upi-apps {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 5px;
+      line-height: 1.3;
+    }
+    .pay-details-col h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
       color: #1e3a5f;
+    }
+    .fee-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .fee-badge {
       display: inline-block;
       background-color: #e0f2fe;
       color: #0369a1;
       font-weight: 700;
-      font-size: 15px;
-      padding: 4px 14px;
+      font-size: 13px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .qr-wrapper {
-      display: inline-block;
-      padding: 12px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      margin-bottom: 10px;
-    }
-    .qr-wrapper img {
-      display: block;
-      width: 200px;
-      height: 200px;
     }
     .upi-id-text {
-      font-size: 13px;
+      font-size: 12px;
       color: #334155;
-      margin: 6px 0 14px;
       font-weight: 500;
     }
-    .upi-apps {
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 16px;
-    }
     .tx-group {
-      text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     .tx-group label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #1e293b;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .tx-group input {
       width: 100%;
-      padding: 10px 12px;
-      font-size: 14px;
+      padding: 8px 10px;
+      font-size: 13px;
       border: 1px solid #94a3b8;
       border-radius: 6px;
       outline: none;
     }
     .tx-group input:focus {
-      border-color: #1e3a5f;
+      border-color: #0284c7;
     }
     .confirm-check {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      text-align: left;
-      font-size: 13px;
+      gap: 7px;
+      font-size: 12px;
       color: #334155;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
       cursor: pointer;
+      line-height: 1.35;
     }
     .confirm-check input[type="checkbox"] {
-      margin-top: 3px;
-      width: 16px;
-      height: 16px;
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
       cursor: pointer;
+    }
+    .pay-btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
     }
 
     /* Buttons */
     .btn {
       width: 100%;
-      margin-top: 8px;
-      padding: 12px;
-      background-color: #1e3a5f;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0284c7 100%);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       border: none;
       border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.2s;
+      transition: opacity 0.2s, transform 0.1s;
     }
     .btn:hover {
-      background-color: #162c49;
+      opacity: 0.94;
+    }
+    .btn:active {
+      transform: scale(0.99);
     }
     .btn:disabled {
-      background-color: #94a3b8;
+      background: #94a3b8;
       cursor: not-allowed;
     }
     .btn-success {
-      background-color: #15803d;
-    }
-    .btn-success:hover {
-      background-color: #166534;
+      margin-top: 0;
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      font-size: 13.5px;
+      padding: 9px 12px;
     }
     .btn-secondary {
-      background-color: #e2e8f0;
+      margin-top: 0;
+      width: auto;
+      background: #e2e8f0;
       color: #1e293b;
-      font-size: 13px;
-      padding: 9px;
-      margin-top: 8px;
+      font-size: 12.5px;
+      padding: 9px 12px;
     }
     .btn-secondary:hover {
-      background-color: #cbd5e1;
+      background: #cbd5e1;
     }
 
     /* Status Messages */
     .status-msg {
       display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
       border-radius: 6px;
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.4;
       text-align: left;
     }
     .status-msg.success {
@@ -224,126 +321,192 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 650px;
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      letter-spacing: 0.2px;
+    }
+    .site-footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 560px) {
+      .form-card {
+        padding: 18px 18px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 6px;
+      }
+      .grid-control {
+        margin-bottom: 6px;
+      }
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+      .pay-btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="form-card">
-    <h2>Course Enrollment Form</h2>
-    <div class="subtitle">Complete your details &amp; UPI payment to confirm registration</div>
-
-    <form id="enrollmentForm" novalidate>
-      <!-- Candidate Name -->
-      <div class="form-group">
-        <label for="candidateName">Candidate Name <span class="required">*</span></label>
-        <input
-          type="text"
-          id="candidateName"
-          name="candidateName"
-          placeholder="Enter full name"
-          required
-        />
-        <span class="error-msg" id="nameError">Please enter the candidate's full name.</span>
+  <div class="main-container">
+    <div class="form-card">
+      <div class="header-row">
+        <h2>Course Enrollment Form</h2>
+        <span class="live-badge"><span class="live-dot"></span> 100% Live Online Classes</span>
       </div>
+      <div class="subtitle">Complete your details &amp; UPI payment to confirm registration</div>
+      <div class="schedule-note"><strong>Note:</strong> Classes will be conducted twice in a week at evening time.</div>
 
-      <!-- Contact Number -->
-      <div class="form-group">
-        <label for="contactNumber">Contact Number <span class="required">*</span></label>
-        <input
-          type="tel"
-          id="contactNumber"
-          name="contactNumber"
-          placeholder="e.g., 9876543210 or +91 98765 43210"
-          required
-        />
-        <span class="error-msg" id="phoneError">Please enter a valid mobile number (e.g., 9876543210, 09876543210, or +91 9876543210).</span>
-      </div>
+      <form id="enrollmentForm" novalidate>
+        <div class="form-grid">
+          <!-- Candidate Name -->
+          <label class="grid-label" for="candidateName">Candidate Name <span class="required">*</span></label>
+          <div class="grid-control">
+            <input
+              type="text"
+              id="candidateName"
+              name="candidateName"
+              placeholder="Enter full name"
+              required
+            />
+            <span class="error-msg" id="nameError">Please enter the candidate's full name.</span>
+          </div>
 
-      <!-- Email ID -->
-      <div class="form-group">
-        <label for="emailId">Email ID <span class="required">*</span></label>
-        <input
-          type="email"
-          id="emailId"
-          name="emailId"
-          placeholder="Enter valid email address"
-          required
-        />
-        <span class="error-msg" id="emailError">Please enter a valid email address with a valid domain name (e.g., name@example.com).</span>
-      </div>
+          <!-- Contact Number -->
+          <label class="grid-label" for="contactNumber">Contact Number <span class="required">*</span></label>
+          <div class="grid-control">
+            <input
+              type="tel"
+              id="contactNumber"
+              name="contactNumber"
+              placeholder="e.g., 9876543210 or +91 98765 43210"
+              required
+            />
+            <span class="error-msg" id="phoneError">Please enter a valid mobile number (e.g., 9876543210, 09876543210, or +91 9876543210).</span>
+          </div>
 
-      <!-- Current Qualification (Alphabetical Ascending Order) -->
-      <div class="form-group">
-        <label for="qualification">Current Qualification <span class="required">*</span></label>
-        <select id="qualification" name="qualification" required>
-          <option value="">-- Select Qualification --</option>
-          <option value="Board appeared - 10th">Board appeared - 10th</option>
-          <option value="Board appeared - 12th">Board appeared - 12th</option>
-          <option value="Class IX or X">Class IX or X</option>
-          <option value="Class XI or XII">Class XI or XII</option>
-          <option value="Graduate (Engineering)">Graduate (Engineering)</option>
-          <option value="Graduate (Non-Engineering)">Graduate (Non-Engineering)</option>
-          <option value="Pursuing Graduation (Engineering)">Pursuing Graduation (Engineering)</option>
-          <option value="Pursuing Graduation (Non-Engineering)">Pursuing Graduation (Non-Engineering)</option>
-        </select>
-        <span class="error-msg" id="qualError">Please select your current qualification.</span>
-      </div>
+          <!-- Email ID -->
+          <label class="grid-label" for="emailId">Email ID <span class="required">*</span></label>
+          <div class="grid-control">
+            <input
+              type="email"
+              id="emailId"
+              name="emailId"
+              placeholder="Enter valid email address"
+              required
+            />
+            <span class="error-msg" id="emailError">Please enter a valid email address with a valid domain name (e.g., name@example.com).</span>
+          </div>
 
-      <!-- Course (Alphabetical Ascending Order) -->
-      <div class="form-group">
-        <label for="course">Course <span class="required">*</span></label>
-        <select id="course" name="course" required>
-          <option value="">-- Select Course --</option>
-          <option value="C">C</option>
-          <option value="C++">C++</option>
-          <option value="Fundamental">Fundamental for Bank and SSC</option>
-          <option value="Java">Java</option>
-          <option value="Python">Python</option>
-        </select>
-        <span class="error-msg" id="courseError">Please select a course.</span>
-      </div>
+          <!-- Current Qualification (Alphabetical Ascending Order) -->
+          <label class="grid-label" for="qualification">Current Qualification <span class="required">*</span></label>
+          <div class="grid-control">
+            <select id="qualification" name="qualification" required>
+              <option value="">-- Select Qualification --</option>
+              <option value="Board appeared - 10th">Board appeared - 10th</option>
+              <option value="Board appeared - 12th">Board appeared - 12th</option>
+              <option value="Class IX or X">Class IX or X</option>
+              <option value="Class XI or XII">Class XI or XII</option>
+              <option value="Graduate (Engineering)">Graduate (Engineering)</option>
+              <option value="Graduate (Non-Engineering)">Graduate (Non-Engineering)</option>
+              <option value="Pursuing Graduation (Engineering)">Pursuing Graduation (Engineering)</option>
+              <option value="Pursuing Graduation (Non-Engineering)">Pursuing Graduation (Non-Engineering)</option>
+            </select>
+            <span class="error-msg" id="qualError">Please select your current qualification.</span>
+          </div>
 
-      <!-- Step 1 Button: Proceed to Payment -->
-      <button type="button" class="btn" id="proceedPayBtn">Proceed to Payment</button>
-
-      <!-- Step 2: Embedded Payment QR Code Box -->
-      <div class="payment-section" id="paymentSection">
-        <h3>Scan QR Code to Pay Fee</h3>
-        <div class="fee-badge" id="feeDisplay">Amount: &#8377;500</div>
-
-        <div class="qr-wrapper">
-          <img id="qrCodeImage" src="" alt="UPI Payment QR Code" />
+          <!-- Course (Alphabetical Ascending Order) -->
+          <label class="grid-label" for="course">Course <span class="required">*</span></label>
+          <div class="grid-control">
+            <select id="course" name="course" required>
+              <option value="">-- Select Course --</option>
+              <option value="C">C</option>
+              <option value="C++">C++</option>
+              <option value="Fundamental">Fundamental for Bank and SSC</option>
+              <option value="Java">Java</option>
+              <option value="Python">Python</option>
+            </select>
+            <span class="error-msg" id="courseError">Please select a course.</span>
+          </div>
         </div>
 
-        <div class="upi-id-text">UPI ID: <strong id="displayUpiId">your-upi-id@okicici</strong></div>
-        <div class="upi-apps">Supports Google Pay, PhonePe, Paytm, BHIM &amp; all UPI apps</div>
+        <!-- Step 1 Button: Proceed to Payment -->
+        <button type="button" class="btn" id="proceedPayBtn">Proceed to Payment</button>
 
-        <!-- Mandatory 12-digit UPI UTR / Transaction Reference ID -->
-        <div class="tx-group">
-          <label for="transactionId">UPI Transaction ID / UTR Number (12 Digits) <span class="required">*</span></label>
-          <input
-            type="text"
-            id="transactionId"
-            name="transactionId"
-            placeholder="Enter 12-digit UPI Ref / UTR No."
-            maxlength="22"
-          />
-          <span class="error-msg" id="txError">Please enter a valid UPI Transaction ID / 12-digit UTR number after completing payment.</span>
+        <!-- Step 2: Embedded Payment QR Code Box (Side-by-Side Grid) -->
+        <div class="payment-section" id="paymentSection">
+          <div class="payment-grid">
+            <div class="qr-col">
+              <div class="qr-wrapper">
+                <img id="qrCodeImage" src="" alt="UPI Payment QR Code" />
+              </div>
+              <div class="upi-apps">GPay, PhonePe, Paytm, BHIM &amp; all UPI apps</div>
+            </div>
+
+            <div class="pay-details-col">
+              <h3>Scan QR Code to Pay Fee</h3>
+              <div class="fee-meta">
+                <span class="fee-badge" id="feeDisplay">Amount: &#8377;500</span>
+                <span class="upi-id-text">UPI ID: <strong id="displayUpiId">your-upi-id@okicici</strong></span>
+              </div>
+
+              <div class="tx-group">
+                <label for="transactionId">UPI Transaction ID / UTR Number (12 Digits) <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="transactionId"
+                  name="transactionId"
+                  placeholder="Enter 12-digit UPI Ref / UTR No."
+                  maxlength="22"
+                />
+                <span class="error-msg" id="txError">Please enter a valid UPI Transaction ID / 12-digit UTR number after completing payment.</span>
+              </div>
+
+              <label class="confirm-check">
+                <input type="checkbox" id="paymentConfirmed" />
+                <span>I confirm that I have completed the payment and entered the exact UPI Transaction / UTR number.</span>
+              </label>
+              <span class="error-msg" id="checkError" style="margin-bottom: 8px;">Please check the payment confirmation box above.</span>
+
+              <div class="pay-btn-row">
+                <button type="submit" class="btn btn-success" id="submitBtn">Complete Registration</button>
+                <button type="button" class="btn btn-secondary" id="editDetailsBtn">Edit Details</button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <label class="confirm-check">
-          <input type="checkbox" id="paymentConfirmed" />
-          <span>I confirm that I have completed the payment and entered the exact UPI Transaction / UTR number.</span>
-        </label>
-        <span class="error-msg" id="checkError" style="margin-bottom: 10px;">Please check the payment confirmation box above.</span>
-
-        <button type="submit" class="btn btn-success" id="submitBtn">Complete Registration</button>
-        <button type="button" class="btn btn-secondary" id="editDetailsBtn">Edit Candidate Details</button>
-      </div>
-
-      <div id="statusMessage" class="status-msg"></div>
-    </form>
+        <div id="statusMessage" class="status-msg"></div>
+      </form>
+    </div>
   </div>
+
+  <footer class="site-footer">
+    Developed By: Debasish Bhattacharyya. Contact No: <a href="tel:7044043297">7044043297</a>
+  </footer>
 
   <script>
     // =========================================================================
@@ -418,7 +581,6 @@
     // Validate UPI Transaction ID / 12-digit UTR number
     function isValidTransactionId(txId) {
       const cleaned = txId.trim();
-      // Standard Indian UPI UTR is 12 digits, or alphanumeric gateway ref (8 to 22 chars)
       return /^[a-zA-Z0-9]{8,22}$/.test(cleaned);
     }
 
@@ -454,7 +616,7 @@
       const upiUri = `upi://pay?pa=${encodeURIComponent(PAYEE_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&cu=INR&tn=${note}`;
       const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
 
-      document.getElementById('feeDisplay').innerHTML = `Amount to Pay: &#8377;${amount}`;
+      document.getElementById('feeDisplay').innerHTML = `Amount: &#8377;${amount}`;
       document.getElementById('displayUpiId').textContent = PAYEE_UPI_ID;
       document.getElementById('qrCodeImage').src = qrApiUrl;
       return amount;
@@ -516,7 +678,6 @@
 
       generatePaymentQR(course, name);
 
-      // Lock candidate fields so details match payment
       formInputs.forEach(id => {
         document.getElementById(id).disabled = true;
       });
