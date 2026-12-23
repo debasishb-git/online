@@ -1,89 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Course Enquiry Form</title>
-<style>
-  body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0;padding:24px;display:flex;justify-content:center}
-  .card{background:#fff;max-width:420px;width:100%;padding:28px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.1)}
-  h2{margin-top:0;color:#1f3a5f;text-align:center}
-  label{display:block;margin:16px 0 6px;font-weight:bold;color:#333}
-  input,select{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;font-size:15px;box-sizing:border-box}
-  input:focus,select:focus{outline:none;border-color:#1f3a5f}
-  button{width:100%;margin-top:24px;padding:12px;background:#1f3a5f;color:#fff;border:0;border-radius:6px;font-size:16px;cursor:pointer}
-  button:disabled{opacity:.6;cursor:wait}
-  #msg{margin-top:16px;padding:10px;border-radius:6px;display:none;text-align:center}
-  .ok{background:#e6f4ea;color:#1e6b34}.err{background:#fdecea;color:#a12622}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Enrollment Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .form-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      padding: 32px 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .form-card h2 {
+      margin: 0 0 24px;
+      text-align: center;
+      color: #1e3a5f;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .required {
+      color: #dc2626;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #1e293b;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #1e3a5f;
+    }
+    .error-msg {
+      display: none;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #dc2626;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .submit-btn:hover {
+      background-color: #162c49;
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-  <h2>Course Enquiry Form</h2>
-  <form id="f">
-    <label for="name">Candidate Name</label>
-    <input type="text" id="name" required maxlength="80" placeholder="Enter full name">
 
-    <label for="phone">Contact Number</label>
-    <input type="tel" id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}"
-           maxlength="10" placeholder="10-digit mobile number" title="Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9">
+  <div class="form-card">
+    <h2>Course Enrollment Form</h2>
 
-    <label for="course">Course</label>
-    <select id="course" required>
-      <option value="">-- Select Course --</option>
-      <option>C</option>
-      <option>C++</option>
-      <option>Fundamental, MS Office &amp; Networking</option>
-      <option>Java</option>
-      <option>Python</option>
-    </select>
+    <form id="enrollmentForm" novalidate>
+      <div class="form-group">
+        <label for="candidateName">Candidate Name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="candidateName"
+          name="candidateName"
+          placeholder="Enter full name"
+          required
+        />
+        <span class="error-msg" id="nameError">Please enter the candidate's full name.</span>
+      </div>
 
-    <button type="submit" id="btn">Submit</button>
-  </form>
-  <div id="msg"></div>
-</div>
-<script>
-  // PASTE your Google Apps Script Web App URL here (ends with /exec)
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzag9hoRX8YJzAuAvOfe2NXyPYnaOt6cCrT1XYSMDZqWeoWiBFQ6SCTbc_cqCfP1i6c/exec";
+      <div class="form-group">
+        <label for="contactNumber">Contact Number <span class="required">*</span></label>
+        <input
+          type="tel"
+          id="contactNumber"
+          name="contactNumber"
+          placeholder="10-digit mobile number"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          required
+        />
+        <span class="error-msg" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+      </div>
 
-  const phone = document.getElementById('phone');
-  phone.addEventListener('input', () => phone.value = phone.value.replace(/\D/g, '').slice(0, 10));
+      <div class="form-group">
+        <label for="emailId">Email ID <span class="required">*</span></label>
+        <input
+          type="email"
+          id="emailId"
+          name="emailId"
+          placeholder="Enter valid email address"
+          required
+        />
+        <span class="error-msg" id="emailError">Please enter a valid email address (e.g., name@example.com).</span>
+      </div>
 
-  // Valid Indian mobile: 10 digits, starts with 6-9, not all the same digit (e.g. 9999999999)
-  function validMobile(n) {
-    return /^[6-9]\d{9}$/.test(n) && !/^(\d)\1{9}$/.test(n);
-  }
+      <div class="form-group">
+        <label for="qualification">Current Qualification <span class="required">*</span></label>
+        <select id="qualification" name="qualification" required>
+          <option value="">-- Select Qualification --</option>
+          <option value="Class IX or X">Class IX or X</option>
+          <option value="Board appeared - 10th">Board appeared - 10th</option>
+          <option value="Class XI or XII">Class XI or XII</option>
+          <option value="Board appeared - 12th">Board appeared - 12th</option>
+          <option value="Pursuing Graduation (Engineering)">Pursuing Graduation (Engineering)</option>
+          <option value="Pursuing Graduation (Non-Engineering)">Pursuing Graduation (Non-Engineering)</option>
+          <option value="Graduate (Engineering)">Graduate (Engineering)</option>
+          <option value="Graduate (Non-Engineering)">Graduate (Non-Engineering)</option>
+        </select>
+        <span class="error-msg" id="qualError">Please select your current qualification.</span>
+      </div>
 
-  document.getElementById('f').addEventListener('submit', async e => {
-    e.preventDefault();
-    const btn = document.getElementById('btn'), msg = document.getElementById('msg');
-    if (!validMobile(phone.value)) {
-      msg.textContent = 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
-      msg.className = 'err'; msg.style.display = 'block';
-      phone.focus();
-      return;
-    }
-    btn.disabled = true; msg.style.display = 'none';
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: {'Content-Type': 'text/plain;charset=utf-8'},  // avoids CORS preflight
-        body: JSON.stringify({
-          name: document.getElementById('name').value.trim(),
-          phone: phone.value,
-          course: document.getElementById('course').value
-        })
-      });
-      const data = await res.json();
-      msg.textContent = data.message;
-      msg.className = data.ok ? 'ok' : 'err';
-      if (data.ok) e.target.reset();
-    } catch (err) {
-      msg.textContent = 'Could not submit. Please try again.';
-      msg.className = 'err';
-    }
-    msg.style.display = 'block'; btn.disabled = false;
-  });
-</script>
+      <div class="form-group">
+        <label for="course">Course <span class="required">*</span></label>
+        <select id="course" name="course" required>
+          <option value="">-- Select Course --</option>
+          <option value="C">C</option>
+          <option value="C++">C++</option>
+          <option value="Fundamental">Fundamental</option>
+          <option value="MS Office & Networking">MS Office &amp; Networking</option>
+          <option value="Java">Java</option>
+          <option value="Python">Python</option>
+        </select>
+        <span class="error-msg" id="courseError">Please select a course.</span>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('enrollmentForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let isValid = true;
+
+      const name = document.getElementById('candidateName').value.trim();
+      document.getElementById('nameError').style.display = name ? 'none' : 'block';
+      if (!name) isValid = false;
+
+      const phone = document.getElementById('contactNumber').value.trim();
+      const phoneRegex = /^[0-9]{10}$/;
+      document.getElementById('phoneError').style.display = phoneRegex.test(phone) ? 'none' : 'block';
+      if (!phoneRegex.test(phone)) isValid = false;
+
+      const email = document.getElementById('emailId').value.trim();
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      document.getElementById('emailError').style.display = emailRegex.test(email) ? 'none' : 'block';
+      if (!emailRegex.test(email)) isValid = false;
+
+      const qual = document.getElementById('qualification').value;
+      document.getElementById('qualError').style.display = qual ? 'none' : 'block';
+      if (!qual) isValid = false;
+
+      const course = document.getElementById('course').value;
+      document.getElementById('courseError').style.display = course ? 'none' : 'block';
+      if (!course) isValid = false;
+
+      if (isValid) {
+        alert('Enrollment submitted successfully!');
+        form.reset();
+      }
+    });
+  </script>
+
 </body>
 </html>
