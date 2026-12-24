@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Course Enrollment &amp; Payment Form</title>
+  <title>Pre-Enrollment Form</title>
   <style>
     * {
       box-sizing: border-box;
@@ -151,110 +151,41 @@
       line-height: 1.3;
     }
 
-    /* Payment QR Section (Compact Grid so it fits cleanly on one screen) */
-    .payment-section {
-      display: none;
-      margin-top: 14px;
-      padding: 14px 16px;
-      background-color: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-    }
-    .payment-grid {
-      display: grid;
-      grid-template-columns: 165px 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-    .qr-col {
-      text-align: center;
-    }
-    .qr-wrapper {
-      display: inline-block;
-      padding: 8px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-    .qr-wrapper img {
-      display: block;
-      width: 140px;
-      height: 140px;
-    }
-    .upi-apps {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 5px;
-      line-height: 1.3;
-    }
-    .pay-details-col h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      color: #1e3a5f;
-    }
-    .fee-meta {
+    .same-check {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .fee-badge {
-      display: inline-block;
-      background-color: #e0f2fe;
-      color: #0369a1;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .upi-id-text {
+      gap: 6px;
+      margin-bottom: 5px;
       font-size: 12px;
       color: #334155;
-      font-weight: 500;
+      cursor: pointer;
     }
-    .tx-group {
-      margin-bottom: 8px;
+    .grid-control .same-check input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
     }
-    .tx-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #1e293b;
-      margin-bottom: 4px;
+    .grid-control input[readonly] {
+      background-color: #f1f5f9;
     }
-    .tx-group input {
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 13px;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      outline: none;
+
+    .consent-box {
+      margin-top: 14px;
     }
-    .tx-group input:focus {
-      border-color: #0284c7;
-    }
-    .confirm-check {
+    .consent-box label {
       display: flex;
       align-items: flex-start;
       gap: 7px;
-      font-size: 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
       color: #334155;
-      margin-bottom: 10px;
       cursor: pointer;
-      line-height: 1.35;
     }
-    .confirm-check input[type="checkbox"] {
-      margin-top: 2px;
+    .consent-box input {
       width: 15px;
       height: 15px;
-      cursor: pointer;
-    }
-    .pay-btn-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
     }
 
     /* Buttons */
@@ -281,24 +212,6 @@
       background: #94a3b8;
       cursor: not-allowed;
     }
-    .btn-success {
-      margin-top: 0;
-      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
-      font-size: 13.5px;
-      padding: 9px 12px;
-    }
-    .btn-secondary {
-      margin-top: 0;
-      width: auto;
-      background: #e2e8f0;
-      color: #1e293b;
-      font-size: 12.5px;
-      padding: 9px 12px;
-    }
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
     /* Status Messages */
     .status-msg {
       display: none;
@@ -360,12 +273,6 @@
       .grid-control {
         margin-bottom: 6px;
       }
-      .payment-grid {
-        grid-template-columns: 1fr;
-      }
-      .pay-btn-row {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -374,10 +281,10 @@
   <div class="main-container">
     <div class="form-card">
       <div class="header-row">
-        <h2>Course Enrollment Form</h2>
+        <h2>Pre-Enrollment Form</h2>
         <span class="live-badge"><span class="live-dot"></span> 100% Live Online Classes</span>
       </div>
-      <div class="subtitle">Complete your details &amp; UPI payment to confirm registration</div>
+      <div class="subtitle">Fill in your details to pre-enroll</div>
       <div class="schedule-note"><strong>Note:</strong> Classes will be conducted twice in a week at evening time.</div>
 
       <form id="enrollmentForm" novalidate>
@@ -406,6 +313,23 @@
               required
             />
             <span class="error-msg" id="phoneError">Please enter a valid mobile number (e.g., 9876543210, 09876543210, or +91 9876543210).</span>
+          </div>
+
+          <!-- WhatsApp Number -->
+          <label class="grid-label" for="whatsappNumber">WA (WhatsApp) Number <span class="required">*</span></label>
+          <div class="grid-control">
+            <label class="same-check">
+              <input type="checkbox" id="sameAsContact" />
+              Same as Contact Number
+            </label>
+            <input
+              type="tel"
+              id="whatsappNumber"
+              name="whatsappNumber"
+              placeholder="e.g., 9876543210 or +91 98765 43210"
+              required
+            />
+            <span class="error-msg" id="waError">Please enter a valid WhatsApp number (e.g., 9876543210, 09876543210, or +91 9876543210).</span>
           </div>
 
           <!-- Email ID -->
@@ -453,51 +377,15 @@
           </div>
         </div>
 
-        <!-- Step 1 Button: Proceed to Payment -->
-        <button type="button" class="btn" id="proceedPayBtn">Proceed to Payment</button>
-
-        <!-- Step 2: Embedded Payment QR Code Box (Side-by-Side Grid) -->
-        <div class="payment-section" id="paymentSection">
-          <div class="payment-grid">
-            <div class="qr-col">
-              <div class="qr-wrapper">
-                <img id="qrCodeImage" src="" alt="UPI Payment QR Code" />
-              </div>
-              <div class="upi-apps">GPay, PhonePe, Paytm, BHIM &amp; all UPI apps</div>
-            </div>
-
-            <div class="pay-details-col">
-              <h3>Scan QR Code to Pay Fee</h3>
-              <div class="fee-meta">
-                <span class="fee-badge" id="feeDisplay">Amount: &#8377;500</span>
-                <span class="upi-id-text">UPI ID: <strong id="displayUpiId">your-upi-id@okicici</strong></span>
-              </div>
-
-              <div class="tx-group">
-                <label for="transactionId">UPI Transaction ID / UTR Number (12 Digits) <span class="required">*</span></label>
-                <input
-                  type="text"
-                  id="transactionId"
-                  name="transactionId"
-                  placeholder="Enter 12-digit UPI Ref / UTR No."
-                  maxlength="22"
-                />
-                <span class="error-msg" id="txError">Please enter a valid UPI Transaction ID / 12-digit UTR number after completing payment.</span>
-              </div>
-
-              <label class="confirm-check">
-                <input type="checkbox" id="paymentConfirmed" />
-                <span>I confirm that I have completed the payment and entered the exact UPI Transaction / UTR number.</span>
-              </label>
-              <span class="error-msg" id="checkError" style="margin-bottom: 8px;">Please check the payment confirmation box above.</span>
-
-              <div class="pay-btn-row">
-                <button type="submit" class="btn btn-success" id="submitBtn">Complete Registration</button>
-                <button type="button" class="btn btn-secondary" id="editDetailsBtn">Edit Details</button>
-              </div>
-            </div>
-          </div>
+        <div class="consent-box">
+          <label>
+            <input type="checkbox" id="consent" name="consent" required />
+            <span>I confirm that the Email ID, Contact Number and WhatsApp Number given above are valid, and I consent to being contacted on them to connect and to share further information. <span class="required">*</span></span>
+          </label>
+          <span class="error-msg" id="consentError">Please tick the consent box to submit your pre-enrollment.</span>
         </div>
+
+        <button type="submit" class="btn" id="submitBtn">Submit Pre-Enrollment</button>
 
         <div id="statusMessage" class="status-msg"></div>
       </form>
@@ -513,27 +401,30 @@
     // CONFIGURATION: Update these details before deploying
     // =========================================================================
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxFQu8jbNIgpoyJOzgRva0eWJ93ZviGVWLHdbSJy5Pek1zMT4Li_b4Cslr5jAYjLI8O/exec';
-    const PAYEE_UPI_ID = 'net.debasish@icici'; // Replace with your actual UPI ID
-    const PAYEE_NAME = 'Debasish Bhattacharyya';        // Replace with your institute/payee name
-
-    // Course-wise Registration Fees (in INR)
-    const COURSE_FEES = {
-      'C': 1000,
-      'C++': 1000,
-      'Fundamental': 1000,
-      'Java': 1500,
-      'Python': 2000
-    };
     // =========================================================================
 
     const form = document.getElementById('enrollmentForm');
-    const proceedPayBtn = document.getElementById('proceedPayBtn');
-    const paymentSection = document.getElementById('paymentSection');
-    const editDetailsBtn = document.getElementById('editDetailsBtn');
     const submitBtn = document.getElementById('submitBtn');
     const statusMessage = document.getElementById('statusMessage');
 
-    const formInputs = ['candidateName', 'contactNumber', 'emailId', 'qualification', 'course'];
+    const contactInput = document.getElementById('contactNumber');
+    const waInput = document.getElementById('whatsappNumber');
+    const sameAsContact = document.getElementById('sameAsContact');
+
+    // Keep WhatsApp number in step with Contact Number while the box is ticked
+    function syncWhatsApp() {
+      if (sameAsContact.checked) {
+        waInput.value = contactInput.value;
+        document.getElementById('waError').style.display = 'none';
+      }
+    }
+    contactInput.addEventListener('input', syncWhatsApp);
+    contactInput.addEventListener('change', syncWhatsApp);
+    sameAsContact.addEventListener('change', function () {
+      waInput.readOnly = sameAsContact.checked;
+      if (!sameAsContact.checked) waInput.value = '';
+      syncWhatsApp();
+    });
 
     // Validate Indian & International mobile formats
     function isValidMobile(rawPhone) {
@@ -578,12 +469,6 @@
       }
     }
 
-    // Validate UPI Transaction ID / 12-digit UTR number
-    function isValidTransactionId(txId) {
-      const cleaned = txId.trim();
-      return /^[a-zA-Z0-9]{8,22}$/.test(cleaned);
-    }
-
     // Fetch public IP address
     async function getClientIP() {
       try {
@@ -609,21 +494,8 @@
       }).format(new Date()) + ' IST';
     }
 
-    // Generate dynamic UPI QR Code image URL
-    function generatePaymentQR(courseName, candidateName) {
-      const amount = COURSE_FEES[courseName] || 500;
-      const note = encodeURIComponent(`Course: ${courseName} - ${candidateName}`);
-      const upiUri = `upi://pay?pa=${encodeURIComponent(PAYEE_UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&cu=INR&tn=${note}`;
-      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
-
-      document.getElementById('feeDisplay').innerHTML = `Amount: &#8377;${amount}`;
-      document.getElementById('displayUpiId').textContent = PAYEE_UPI_ID;
-      document.getElementById('qrCodeImage').src = qrApiUrl;
-      return amount;
-    }
-
-    // Validate Candidate Details (Step 1)
-    async function validateCandidateStep() {
+    // Validate Candidate Details
+    async function validateForm() {
       statusMessage.className = 'status-msg';
       statusMessage.textContent = '';
       let isValid = true;
@@ -637,7 +509,13 @@
       document.getElementById('phoneError').style.display = phoneOk ? 'none' : 'block';
       if (!phoneOk) isValid = false;
 
+      syncWhatsApp();
+      const waOk = isValidMobile(waInput.value.trim());
+      document.getElementById('waError').style.display = waOk ? 'none' : 'block';
+      if (!waOk) isValid = false;
+
       const email = document.getElementById('emailId').value.trim();
+      document.getElementById('emailError').textContent = 'Please enter a valid email address with a valid domain name (e.g., name@example.com).';
       const emailSyntaxOk = isValidEmailWithDomain(email);
       document.getElementById('emailError').style.display = emailSyntaxOk ? 'none' : 'block';
       if (!emailSyntaxOk) isValid = false;
@@ -650,16 +528,20 @@
       document.getElementById('courseError').style.display = course ? 'none' : 'block';
       if (!course) isValid = false;
 
+      const consented = document.getElementById('consent').checked;
+      document.getElementById('consentError').style.display = consented ? 'none' : 'block';
+      if (!consented) isValid = false;
+
       if (!isValid) return false;
 
-      proceedPayBtn.disabled = true;
-      proceedPayBtn.textContent = 'Verifying Email Domain...';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verifying Email Domain...';
 
       const domainExists = await hasValidEmailDomainDNS(email);
-      proceedPayBtn.disabled = false;
-      proceedPayBtn.textContent = 'Proceed to Payment';
 
       if (!domainExists) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Pre-Enrollment';
         document.getElementById('emailError').textContent = 'Email domain does not appear to accept emails. Please enter a valid email domain.';
         document.getElementById('emailError').style.display = 'block';
         return false;
@@ -668,100 +550,30 @@
       return true;
     }
 
-    // Step 1 -> Step 2: Reveal Embedded QR Code
-    proceedPayBtn.addEventListener('click', async function () {
-      const ok = await validateCandidateStep();
-      if (!ok) return;
-
-      const name = document.getElementById('candidateName').value.trim();
-      const course = document.getElementById('course').value;
-
-      generatePaymentQR(course, name);
-
-      formInputs.forEach(id => {
-        document.getElementById(id).disabled = true;
-      });
-      proceedPayBtn.style.display = 'none';
-      paymentSection.style.display = 'block';
-      paymentSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.getElementById('consent').addEventListener('change', function () {
+      if (this.checked) document.getElementById('consentError').style.display = 'none';
     });
 
-    // Allow user to go back and edit candidate details
-    editDetailsBtn.addEventListener('click', function () {
-      formInputs.forEach(id => {
-        document.getElementById(id).disabled = false;
-      });
-      paymentSection.style.display = 'none';
-      proceedPayBtn.style.display = 'block';
-      statusMessage.className = 'status-msg';
-    });
-
-    // Step 2: Final Registration Submission (Only allowed after payment details are verified)
+    // Form Submission
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      statusMessage.className = 'status-msg';
-      statusMessage.textContent = '';
+      if (submitBtn.disabled) return;
+      if (!(await validateForm())) return;
 
-      if (paymentSection.style.display !== 'block') {
-        statusMessage.className = 'status-msg error';
-        statusMessage.textContent = 'Please click "Proceed to Payment" and complete the QR code payment first.';
-        return;
-      }
+      submitBtn.textContent = 'Submitting...';
 
-      const txId = document.getElementById('transactionId').value.trim();
-      const confirmed = document.getElementById('paymentConfirmed').checked;
-      let paymentValid = true;
-
-      if (!isValidTransactionId(txId)) {
-        document.getElementById('txError').style.display = 'block';
-        paymentValid = false;
-      } else {
-        document.getElementById('txError').style.display = 'none';
-      }
-
-      if (!confirmed) {
-        document.getElementById('checkError').style.display = 'block';
-        paymentValid = false;
-      } else {
-        document.getElementById('checkError').style.display = 'none';
-      }
-
-      if (!paymentValid) return;
-
-      submitBtn.disabled = true;
-      editDetailsBtn.disabled = true;
-      submitBtn.textContent = 'Verifying Payment & Registering...';
-
-      const name = document.getElementById('candidateName').value.trim();
-      const phone = document.getElementById('contactNumber').value.trim();
       const email = document.getElementById('emailId').value.trim();
-      const qual = document.getElementById('qualification').value;
-      const course = document.getElementById('course').value;
-      const amountPaid = COURSE_FEES[course] || 500;
-      const ipAddress = await getClientIP();
-      const enrollmentIST = getCurrentIST();
-
       const payload = {
-        candidateName: name,
-        contactNumber: phone,
+        candidateName: document.getElementById('candidateName').value.trim(),
+        contactNumber: contactInput.value.trim(),
+        whatsappNumber: waInput.value.trim(),
         emailId: email,
-        qualification: qual,
-        course: course,
-        amountPaid: amountPaid,
-        transactionId: txId,
-        paymentStatus: 'PAID',
-        enrollmentDateTimeIST: enrollmentIST,
-        ipAddress: ipAddress
+        qualification: document.getElementById('qualification').value,
+        course: document.getElementById('course').value,
+        consent: document.getElementById('consent').checked,
+        enrollmentDateTimeIST: getCurrentIST(),
+        ipAddress: await getClientIP()
       };
-
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-        statusMessage.className = 'status-msg error';
-        statusMessage.textContent = 'Payment details verified, but GOOGLE_SCRIPT_URL is not configured yet in the HTML file.';
-        submitBtn.disabled = false;
-        editDetailsBtn.disabled = false;
-        submitBtn.textContent = 'Complete Registration';
-        return;
-      }
 
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
@@ -773,23 +585,17 @@
 
         statusMessage.className = 'status-msg success';
         statusMessage.innerHTML =
-          '<strong>Registration Successful!</strong><br>' +
-          'Payment of <strong>&#8377;' + amountPaid + '</strong> (Ref: <strong>' + txId + '</strong>) has been recorded.<br>' +
-          'A confirmation email has been sent to <strong>' + email + '</strong>.';
+          '<strong>Pre-Enrollment Submitted!</strong><br>' +
+          'Your details have been sent for <strong>' + email + '</strong>.';
 
         form.reset();
-        formInputs.forEach(id => {
-          document.getElementById(id).disabled = false;
-        });
-        paymentSection.style.display = 'none';
-        proceedPayBtn.style.display = 'block';
+        waInput.readOnly = false;
       } catch (error) {
         statusMessage.className = 'status-msg error';
-        statusMessage.textContent = 'Registration failed due to a network error. Please try again.';
+        statusMessage.textContent = 'Submission failed due to a network error. Please try again.';
       } finally {
         submitBtn.disabled = false;
-        editDetailsBtn.disabled = false;
-        submitBtn.textContent = 'Complete Registration';
+        submitBtn.textContent = 'Submit Pre-Enrollment';
       }
     });
   </script>
